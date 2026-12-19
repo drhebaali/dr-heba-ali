@@ -250,20 +250,21 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 <div style="display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center">
 <h2 style="margin: 0; font-family: 'El Messiri', serif; font-size: 42px; color: #1F3A5F">ألبوم الصور</h2>
 <svg aria-hidden="true" width="180" height="22" viewBox="0 0 180 22" style="display: block; margin: 0 auto"><path d="M4 11 H68" stroke="#7BB3D9" stroke-width="2" stroke-linecap="round"/><path d="M112 11 H176" stroke="#7BB3D9" stroke-width="2" stroke-linecap="round"/><circle cx="76" cy="11" r="3" fill="#C4521F"/><circle cx="104" cy="11" r="3" fill="#C4521F"/><path d="M90 1 L96 11 L90 21 L84 11 Z" fill="#C4521F"/></svg>
-<p style="margin: 0; font-size: 18px; color: #5A6573">من الندوات وحفلات التوقيع ومعارض الكتاب</p>
+<p style="margin: 0; font-size: 18px; color: #5A6573">من الندوات وحفلات التوقيع ومعارض الكتاب واللقاءات الإعلامية</p>
 </div>
 <div class="gal-tabs" role="tablist">
 <button type="button" class="gal-tab active" data-cat="all">الكل</button>
 <button type="button" class="gal-tab" data-cat="sem">الندوات</button>
 <button type="button" class="gal-tab" data-cat="party">الحفلات والفعاليات</button>
 <button type="button" class="gal-tab" data-cat="expo">المعارض</button>
+<button type="button" class="gal-tab" data-cat="media">الإعلام والصحافة</button>
 </div>
 <div class="gal-grid">
 <button type="button" class="gal-item" data-cat="sem" data-full="g_sem1.jpg" aria-label="تكبير الصورة"><img src="t_g_sem1.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="sem" data-full="g_sem2.jpg" aria-label="تكبير الصورة"><img src="t_g_sem2.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="party" data-full="g_sem3.jpg" aria-label="تكبير الصورة"><img src="t_g_sem3.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="party" data-full="g_sem4.jpg" aria-label="تكبير الصورة"><img src="t_g_sem4.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
-<button type="button" class="gal-item" data-cat="party" data-full="g_sem5.jpg" aria-label="تكبير الصورة"><img src="t_g_sem5.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="media" data-full="g_sem5.jpg" aria-label="تكبير الصورة"><img src="t_g_sem5.jpg" alt="د. هبة علي في الإعلام" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="sem" data-full="g_party1.jpg" aria-label="تكبير الصورة"><img src="t_g_party1.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="party" data-full="g_party2.jpg" aria-label="تكبير الصورة"><img src="t_g_party2.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="sem" data-full="g_party3.jpg" aria-label="تكبير الصورة"><img src="t_g_party3.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
@@ -275,6 +276,24 @@ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'
 <button type="button" class="gal-item" data-cat="expo" data-full="g_expo5.jpg" aria-label="تكبير الصورة"><img src="t_g_expo5.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="expo" data-full="g_expo6.jpg" aria-label="تكبير الصورة"><img src="t_g_expo6.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
 <button type="button" class="gal-item" data-cat="expo" data-full="g_expo7.jpg" aria-label="تكبير الصورة"><img src="t_g_expo7.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo8.jpg" aria-label="تكبير الصورة"><img src="t_g_expo8.jpg" alt="د. هبة علي في معرض للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo9.jpg" aria-label="تكبير الصورة"><img src="t_g_expo9.jpg" alt="د. هبة علي في معرض للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo10.jpg" aria-label="تكبير الصورة"><img src="t_g_expo10.jpg" alt="د. هبة علي في معرض للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo11.jpg" aria-label="تكبير الصورة"><img src="t_g_expo11.jpg" alt="د. هبة علي في معرض للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem6.jpg" aria-label="تكبير الصورة"><img src="t_g_sem6.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem7.jpg" aria-label="تكبير الصورة"><img src="t_g_sem7.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem8.jpg" aria-label="تكبير الصورة"><img src="t_g_sem8.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem9.jpg" aria-label="تكبير الصورة"><img src="t_g_sem9.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem10.jpg" aria-label="تكبير الصورة"><img src="t_g_sem10.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party5.jpg" aria-label="تكبير الصورة"><img src="t_g_party5.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party6.jpg" aria-label="تكبير الصورة"><img src="t_g_party6.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party7.jpg" aria-label="تكبير الصورة"><img src="t_g_party7.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party8.jpg" aria-label="تكبير الصورة"><img src="t_g_party8.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party9.jpg" aria-label="تكبير الصورة"><img src="t_g_party9.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party10.jpg" aria-label="تكبير الصورة"><img src="t_g_party10.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="media" data-full="g_media1.jpg" aria-label="تكبير الصورة"><img src="t_g_media1.jpg" alt="د. هبة علي في الإعلام" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="media" data-full="g_media2.jpg" aria-label="تكبير الصورة"><img src="t_g_media2.jpg" alt="د. هبة علي في الإعلام" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="media" data-full="g_media3.jpg" aria-label="تكبير الصورة"><img src="t_g_media3.jpg" alt="د. هبة علي في الإعلام" loading="lazy"></button>
 </div>
 </div>
 </section>
