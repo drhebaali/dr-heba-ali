@@ -72,6 +72,36 @@ footer{padding-bottom:80px !important}
 #books > div[style*="radial-gradient"]{opacity:.3 !important}
 }
 </style>
+<style>
+.gal-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.gal-tab{font-family:'Tajawal',sans-serif;font-size:17px;font-weight:700;padding:10px 24px;border-radius:999px;border:2px solid #1F3A5F;background:#fff;color:#1F3A5F;cursor:pointer}
+.gal-tab.active{background:#1F3A5F;color:#fff}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gal-item{padding:0;border:0;background:#fff;border-radius:16px;overflow:hidden;cursor:zoom-in;box-shadow:0 6px 18px rgba(30,43,60,.1);aspect-ratio:1;transition:transform .2s}
+.gal-item:hover{transform:translateY(-3px)}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-item.hide{display:none}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,15,25,.92);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:86vh;border-radius:10px}
+.lb button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;font-size:38px;width:52px;height:52px;border-radius:50%;cursor:pointer;line-height:1}
+.lb-close{top:16px;right:16px}.lb-prev{right:16px;top:50%}.lb-next{left:16px;top:50%}
+@media (max-width:700px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gal-tab{font-size:14px;padding:8px 16px}#gallery{padding:40px 12px !important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+var tabs=document.querySelectorAll('.gal-tab'),items=[].slice.call(document.querySelectorAll('.gal-item')),lb=document.getElementById('lightbox'),img=lb.querySelector('img'),cur=0;
+function vis(){return items.filter(function(i){return !i.classList.contains('hide')})}
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('active')});t.classList.add('active');var c=t.dataset.cat;items.forEach(function(i){i.classList.toggle('hide',c!=='all'&&i.dataset.cat!==c)})})});
+function show(n){var v=vis();cur=(n+v.length)%v.length;img.src=v[cur].dataset.full;img.alt=v[cur].querySelector('img').alt}
+items.forEach(function(i){i.addEventListener('click',function(){show(vis().indexOf(i));lb.classList.add('open')})});
+lb.querySelector('.lb-close').onclick=function(){lb.classList.remove('open')};
+lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(cur-1)};
+lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(cur+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+});
+</script>
 </head>
 <body>
 <div dir="rtl" style="font-family: 'Tajawal', sans-serif; color: #1E2B3C; background: #FBF6F0; min-height: 100vh">
@@ -83,6 +113,7 @@ footer{padding-bottom:80px !important}
 <div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 17px; font-weight: 500">
 <a href="#books" style="color: #1E2B3C; text-decoration: none">الكتب</a>
 <a href="#about" style="color: #1E2B3C; text-decoration: none">عن الكاتبة</a>
+<a href="#gallery" style="color: #1E2B3C; text-decoration: none">ألبوم الصور</a>
 <a href="#consult" style="color: #1E2B3C; text-decoration: none">احجز استشارة</a>
 <a href="https://wa.me/201050733559?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D8%AF.%20%D9%87%D8%A8%D8%A9%20%D8%B9%D9%84%D9%8A" target="_blank" rel="noopener" style="color: #1E2B3C; text-decoration: none">تواصل مع الدكتورة</a>
 <a href="#contact" style="color: #1E2B3C; text-decoration: none">اطلب الكتب</a>
@@ -212,6 +243,42 @@ footer{padding-bottom:80px !important}
 </div>
 </div>
 </section>
+
+
+<section id="gallery" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #F4EEF7 0%, #EAF2F8 100%); padding: 70px 24px">
+<div style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center">
+<h2 style="margin: 0; font-family: 'El Messiri', serif; font-size: 42px; color: #1F3A5F">ألبوم الصور</h2>
+<svg aria-hidden="true" width="180" height="22" viewBox="0 0 180 22" style="display: block; margin: 0 auto"><path d="M4 11 H68" stroke="#7BB3D9" stroke-width="2" stroke-linecap="round"/><path d="M112 11 H176" stroke="#7BB3D9" stroke-width="2" stroke-linecap="round"/><circle cx="76" cy="11" r="3" fill="#C4521F"/><circle cx="104" cy="11" r="3" fill="#C4521F"/><path d="M90 1 L96 11 L90 21 L84 11 Z" fill="#C4521F"/></svg>
+<p style="margin: 0; font-size: 18px; color: #5A6573">من الندوات وحفلات التوقيع ومعارض الكتاب</p>
+</div>
+<div class="gal-tabs" role="tablist">
+<button type="button" class="gal-tab active" data-cat="all">الكل</button>
+<button type="button" class="gal-tab" data-cat="sem">الندوات</button>
+<button type="button" class="gal-tab" data-cat="party">الحفلات والفعاليات</button>
+<button type="button" class="gal-tab" data-cat="expo">المعارض</button>
+</div>
+<div class="gal-grid">
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem1.jpg" aria-label="تكبير الصورة"><img src="t_g_sem1.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_sem2.jpg" aria-label="تكبير الصورة"><img src="t_g_sem2.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_sem3.jpg" aria-label="تكبير الصورة"><img src="t_g_sem3.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_sem4.jpg" aria-label="تكبير الصورة"><img src="t_g_sem4.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_sem5.jpg" aria-label="تكبير الصورة"><img src="t_g_sem5.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_party1.jpg" aria-label="تكبير الصورة"><img src="t_g_party1.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="party" data-full="g_party2.jpg" aria-label="تكبير الصورة"><img src="t_g_party2.jpg" alt="د. هبة علي في فعالية" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_party3.jpg" aria-label="تكبير الصورة"><img src="t_g_party3.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="sem" data-full="g_party4.jpg" aria-label="تكبير الصورة"><img src="t_g_party4.jpg" alt="د. هبة علي في ندوة" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo1.jpg" aria-label="تكبير الصورة"><img src="t_g_expo1.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo2.jpg" aria-label="تكبير الصورة"><img src="t_g_expo2.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo3.jpg" aria-label="تكبير الصورة"><img src="t_g_expo3.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo4.jpg" aria-label="تكبير الصورة"><img src="t_g_expo4.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo5.jpg" aria-label="تكبير الصورة"><img src="t_g_expo5.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo6.jpg" aria-label="تكبير الصورة"><img src="t_g_expo6.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+<button type="button" class="gal-item" data-cat="expo" data-full="g_expo7.jpg" aria-label="تكبير الصورة"><img src="t_g_expo7.jpg" alt="د. هبة علي في معرض القاهرة الدولي للكتاب" loading="lazy"></button>
+</div>
+</div>
+</section>
+<div id="lightbox" class="lb" aria-hidden="true"><button type="button" class="lb-close" aria-label="إغلاق">×</button><button type="button" class="lb-prev" aria-label="السابقة">‹</button><img alt=""><button type="button" class="lb-next" aria-label="التالية">›</button></div>
 
 <section id="consult" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #FCEEE4 0%, #F1F6EE 100%); padding: 80px 24px">
 <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="position: absolute; top: 30px; left: 8%; transform: rotate(0deg); pointer-events: none"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#E8A33D"/></svg><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="position: absolute; bottom: 40px; right: 6%; transform: rotate(15deg); pointer-events: none"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#C4521F"/></svg><div aria-hidden="true" style="position: absolute; top: 20px; right: 4%; width: 120px; height: 120px; background-image: radial-gradient(#C4521F 2.5px, transparent 3px); background-size: 20px 20px; opacity: 0.55; pointer-events: none"></div>
